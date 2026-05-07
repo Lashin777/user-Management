@@ -1,0 +1,33 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet", href="/style.css")
+        title Sign Up
+    body.login-screen
+        main.login-shell
+
+            section.login-card(aria-label="Login form")
+                .login-header
+                    h2 Sign Up
+                if error
+                    p.login-alert #{error}
+
+                form.login-form(action="/user/signup", method="POST")
+                    .field-group
+                        label(for="username") Username
+                        input(type="text", id="username", name="username", placeholder="Enter username", autocomplete="username", required)
+
+                    .field-group
+                        label(for="password") Password
+                        input(type="password", id="password", name="password", placeholder="Enter password", autocomplete="current-password", required)
+                    .field-group
+                        label(for="confirmPassword") Confirm Password
+                        input(type="password", id="confirmPassword", name="confirmPassword", placeholder="Confirm password", autocomplete="new-password", required)    
+
+                    button.login-button(type="submit") sign up
+
+                p.signup-text
+                    | New here?
+                    a(href="/login") Already have an account? Login

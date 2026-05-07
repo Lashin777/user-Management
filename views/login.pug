@@ -1,0 +1,34 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet", href="/style.css")
+        title Login
+    body.login-screen
+        main.login-shell
+
+            section.login-card(aria-label="Login form")
+                .login-header
+                    h2 Login
+                if error
+                    p.login-alert #{error}
+
+                form.login-form(action="/user/login", method="POST")
+                    .field-group
+                        label(for="username") Username
+                        input(type="text", id="username", name="username", placeholder="Enter username", autocomplete="username", required)
+
+                    .field-group
+                        label(for="password") Password
+                        input(type="password", id="password", name="password", placeholder="Enter password", autocomplete="current-password", required)
+
+                    .form-row
+                        a(href="#") Forgot password?
+
+                    button.login-button(type="submit") Login
+
+                p.signup-text
+                    | New here?
+                    a(href="/signup") Create an account
+        
