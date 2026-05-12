@@ -1,18 +1,33 @@
 import express from 'express';
+import session from 'express-session';
+import nocache from 'nocache';
 import userRouter from './routes/userRoute.js'
+import adminRoute from './routes/adminRoute.js'
 import connectDB from './config/db.js';
 
 
 const app = express();
 
+//view engines
 app.set("view engine","pug");
 
-
+//middlewares
 app.use(express.static('public'));
+app.use(nocache());
+
+//session handling 
 app.use(express.urlencoded({extended:true}));
+app.use(session({
+  secret:"mytopsecret",
+  resave:false,
+  saveUninitialized:false
+}));
 
-app.use('/user',userRouter)
+//routes
+app.use('/user',userRouter);
+app.use('/admin',adminRoute);
 
+//mongodb
 connectDB()
 
 const PORT = process.env.PORT || 3000;

@@ -1,19 +1,66 @@
 import User from '../models/userModel.js'
 
 export function loginpage(req,res){
+  if(!req.session.username){
     res.render('login');
+  }else {
+    res.redirect('/user/home')
+  }
+    
 }
-export function loginUser(req,res){
-  console.log(req.body);
+export async function loginUser(req,res){
+  const{username,password}= req.body
+
+  const user = await User.findOne({username})
+  if(user){
+    if(password === user.password){
+      req.session.username = user.username 
+      res.redirect('/user/home');
+    }else {
+      res.send("wrong password")
+    }
+  }else{
+    res.send("invalidate canditate")
+  }
 }
 
 export function homePage(req,res){
-  res.render('userHome')
+  if(req.session.username){
+    const username = req.session.username
+      res.render('userHome',{username})
+  }else {
+    res.redirect('/user/signup')
+  }
 }
 
-export function signupUser(req,res){
-      console.log(req.body)
+
+export async function signupUser(req,res){
+      const{username,password}=req.body
+      const existinguser = await User.findOne({username})
+      if(existinguser){
+        res.render('signup',{
+          error:"user alredy exists"
+        })
+      }else {
+            
+            const user = new User({username,password})
+             await user.save()
+            res.redirect('/user/login')
+      }
+
+
+
 }
+
 export function signupPage(req,res){
-  res.render('signup')
+  if(!req.session.username){
+      res.render('signup')
+  }else{
+    res.redirect('/user/home')
+  }
 }
+
+export function userlogout(req,res){
+  req.session.destroy()
+   res.redirect('/user/login')
+ }

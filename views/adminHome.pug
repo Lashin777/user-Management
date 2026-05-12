@@ -1,0 +1,67 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Admin Dashboard
+        link(rel="stylesheet", href="/style.css")
+
+    body.dashboard-screen
+        main.dashboard-shell.admin-shell
+
+            section.dashboard-hero.admin-hero
+                .hero-copy
+                    p.dashboard-eyebrow Admin Panel
+                    h1 Welcome Admin
+                    p Manage users, monitor activity, and control the entire platform.
+
+                .hero-badge
+                    span.badge-dot
+                    span System Online
+
+            section.admin-table-wrapper
+                table.admin-table
+                    thead
+                        tr
+                            th Username
+                            th Status
+                            th Role
+                            th Action
+
+                    tbody
+                        tr
+                            td lash
+                            td Active
+                            td User
+                            td
+                                a.action-btn(href="#") View
+
+                        tr
+                            td alex
+                            td Active
+                            td Admin
+                            td
+                                a.action-btn(href="#") View
+
+                        tr
+                            td john
+                            td Blocked
+                            td User
+                            td
+                                a.action-btn.delete-btn(href="#") Delete
+
+            nav.user-nav
+                a.nav-card(href="/admin/add-user")
+                    span.nav-icon A
+                    span Add User
+
+                a.nav-card(href="/admin/users")
+                    span.nav-icon U
+                    span Manage Users
+
+                a.nav-card(href="/admin/reports")
+                    span.nav-icon R
+                    span Reports
+
+                form(action="/admin/logout", method="post") 
+                    button(type="submit") Logout

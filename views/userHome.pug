@@ -12,37 +12,10 @@ html(lang="en")
                     p.dashboard-eyebrow Dashboard
                     h1 Welcome, #{username || 'Creator'}!
                     p This is your command center for managing your account, projects, and support.
-                .hero-badge
-                    span.badge-dot
-                    span Active workspace
 
-            section.quick-panel
-                .panel-card
-                    span.panel-kicker Projects
-                    strong 12
-                    p Ideas in motion
-                .panel-card
-                    span.panel-kicker Status
-                    strong Ready
-                    p Account synced
-                .panel-card
-                    span.panel-kicker Support
-                    strong 24/7
-                    p Help when needed
 
-            nav.user-nav(aria-label="User navigation")
-                a.nav-card(href="/user/profile")
-                    span.nav-icon P
-                    span Profile
-                a.nav-card(href="/user/settings")
-                    span.nav-icon S
-                    span Settings
-                a.nav-card(href="/user/projects")
-                    span.nav-icon M
-                    span My Projects
-                a.nav-card(href="/user/support")
-                    span.nav-icon H
-                    span Support
-                a.nav-card.logout-card(href="/user/logout")
-                    span.nav-icon L
-                    span Logout
+                form.nav-card.logout-card(action="/user/logout", method="POST")
+                    button.logout-button(type="submit")
+                        span.nav-icon L
+                        span Logout
+                     

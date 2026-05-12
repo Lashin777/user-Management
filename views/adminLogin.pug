@@ -1,0 +1,59 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Admin Login
+        link(rel="stylesheet", href="/style.css")
+
+    body.login-screen
+
+        main.login-shell
+
+            section.login-visual.admin-visual
+                p.login-eyebrow Admin Access
+
+                h1 Control The Entire Platform
+
+                p
+                    | Secure admin dashboard for managing users,
+                    | reports, analytics, and platform activity.
+
+                .status-strip
+                    span.status-dot
+                    span Secure Connection Active
+
+            section.login-card(aria-label="Admin login form")
+
+                .login-header
+                    p.account-label Restricted Area
+                    h2 Admin Login
+                    p Sign in with administrator credentials
+
+                if error
+                    p.login-alert #{error}
+
+                form.login-form(action="/admin/login", method="POST")
+
+                    .field-group
+                        label(for="adminName") Admin Username
+                        input(
+                            type="text",
+                            id="adminName",
+                            name="adminName",
+                            placeholder="Enter admin username",
+                            required
+                        )
+
+                    .field-group
+                        label(for="password") Password
+                        input(
+                            type="password",
+                            id="password",
+                            name="password",
+                            placeholder="Enter password",
+                            required
+                        )
+
+                    button.login-button(type="submit")
+                        | Login As Admin
