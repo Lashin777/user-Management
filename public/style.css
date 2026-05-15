@@ -1,3 +1,7 @@
+/* =========================
+   Base Styles
+   ========================= */
+
 * {
   box-sizing: border-box;
   margin: 0%;
@@ -31,6 +35,10 @@ a {
   color: inherit;
 }
 
+/* =========================
+   User Login Styles
+   ========================= */
+
 .login-screen {
   display: grid;
   min-height: 90vh;
@@ -50,6 +58,10 @@ a {
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(24px);
 }
+
+/* =========================
+   Admin Login Styles
+   ========================= */
 
 .login-visual {
   position: relative;
@@ -119,6 +131,8 @@ a {
   background: var(--accent);
   box-shadow: 0 0 18px var(--accent);
 }
+
+/* Login Form Styles */
 
 .login-card {
   display: flex;
@@ -228,6 +242,8 @@ a {
   color: #ffd3d8;
 }
 
+/* User Login Signup Link */
+
 .signup-text {
   margin: 24px 0 0;
   color: var(--muted);
@@ -237,6 +253,10 @@ a {
 .signup-text a {
   margin-left: 6px;
 }
+
+/* =========================
+   User Home Styles
+   ========================= */
 
 .dashboard-screen {
   display: grid;
@@ -314,6 +334,7 @@ a {
   box-shadow: 0 0 18px var(--accent);
 }
 
+/* User Home Navigation And Logout */
 
 .panel-card,
 .nav-card {
@@ -357,10 +378,30 @@ a {
   background: linear-gradient(135deg, var(--danger), #ffb86b);
   color: rgb(239, 235, 235);
 }
+
+.logout-card {
+  padding: 0;
+}
+
 .logout-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 76px;
+  padding: 16px;
   background-color: transparent;
   border: none;
+  text-align: left;
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: inherit;
+  cursor: pointer;
 }
+
+/* =========================
+   Responsive Styles
+   ========================= */
 
 @media (max-width: 780px) {
   .login-screen {
@@ -415,6 +456,11 @@ a {
     min-height: 118px;
   }
 }
+
+/* =========================
+   Admin Home Styles
+   ========================= */
+
 .admin-shell {
   max-width: 1100px;
 }
@@ -468,10 +514,39 @@ a {
   height: 38px;
   padding: 0 14px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #03110d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: white;
   text-decoration: none;
   font-weight: 800;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.28);
+  filter: brightness(1.08) saturate(1.08);
+}
+
+.action-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.view-btn {
+  background: linear-gradient(135deg, #4aa8ff, #6dd6ff);
+  color: #03111d;
+}
+
+.block-btn {
+  background: linear-gradient(135deg, #ffb86b, #ffd166);
+  color: #211303;
 }
 
 .delete-btn {

@@ -13,14 +13,19 @@ export async function loginUser(req,res){
 
   const user = await User.findOne({username})
   if(user){
+    if(user.isBlocked){
+      return res.render('login',{
+        error:"you are blocked by the Admin"
+      })
+    }
     if(password === user.password){
       req.session.username = user.username 
       res.redirect('/user/home');
     }else {
-      res.send("wrong password")
+      res.render("login",{error:"wrong password"})
     }
   }else{
-    res.send("invalidate canditate")
+    res.render('login',{error:"invalidate canditate"})
   }
 }
 
@@ -38,9 +43,7 @@ export async function signupUser(req,res){
       const{username,password}=req.body
       const existinguser = await User.findOne({username})
       if(existinguser){
-        res.render('signup',{
-          error:"user alredy exists"
-        })
+        res.render('signup',{error:"user alredy exists"})
       }else {
             
             const user = new User({username,password})

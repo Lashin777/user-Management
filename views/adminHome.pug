@@ -25,30 +25,26 @@ html(lang="en")
                         tr
                             th Username
                             th Status
-                            th Role
                             th Action
 
                     tbody
-                        tr
-                            td lash
-                            td Active
-                            td User
-                            td
-                                a.action-btn(href="#") View
+                        if users && users.length
+                            each user in users
+                                tr
+                                    td #{user.username}
+                                    td #{user.isBlocked ? 'Blocked' : 'Active'}
+                                    td
+                                        .admin-actions
+                                            a.action-btn.view-btn(href=`/admin/view${user._id}`) View
+                                            if user.isBlocked
+                                                a.action-btn.unblock-btn(href=`/admin/unblock/${user._id}`) Unblock
+                                            else
+                                                a.action-btn.block-btn(href=`/admin/block/${user._id}`) Block
 
-                        tr
-                            td alex
-                            td Active
-                            td Admin
-                            td
-                                a.action-btn(href="#") View
-
-                        tr
-                            td john
-                            td Blocked
-                            td User
-                            td
-                                a.action-btn.delete-btn(href="#") Delete
+                                            a.action-btn.delete-btn(href=`/admin/delete/${user._id}`) Delete
+                        else
+                            tr
+                                td(colspan="3") No users found.
 
             nav.user-nav
                 a.nav-card(href="/admin/add-user")
@@ -63,5 +59,7 @@ html(lang="en")
                     span.nav-icon R
                     span Reports
 
-                form(action="/admin/logout", method="post") 
-                    button(type="submit") Logout
+                form.nav-card.logout-card(action="/admin/logout", method="POST")
+                    button.logout-button(type="submit")
+                        span.nav-icon L
+                        span Logout
