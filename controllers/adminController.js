@@ -10,7 +10,7 @@ export function adminloginpage(req,res){
 }
 
 export async function adminlogin(req,res) {
-    const{adminName,password}=req.body   
+    const{adminName,password}=req.body 
    const admin = await Admin.findOne({adminName});
    
    if(admin){
@@ -26,12 +26,9 @@ export async function adminlogin(req,res) {
 }
 
 export async function Adminhome(req,res){
-    if(req.session.adminName){
         const users = await User.find()
         res.render('adminHome',{users})
-    }else{
         res.redirect('/admin/login')
-    }
 }   
 
 
