@@ -251,6 +251,14 @@ a {
   color: #ffd3d8;
 }
 
+.login-success {
+  margin: 22px 0 -8px;
+  padding: 12px 14px;
+  border: 1px solid rgba(38, 224, 163, 0.28);
+  border-radius: 12px;
+  background: rgba(38, 224, 163, 0.11);
+  color: #b2f2d9;
+}
 /* User Login Signup Link */
 
 .signup-text {

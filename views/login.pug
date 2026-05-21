@@ -13,6 +13,8 @@ html(lang="en")
                     h2 Login
                 if error
                     p.login-alert #{error}
+                if success
+                    p.login-success #{success}
 
                 form.login-form(action="/user/login", method="POST")
                     .field-group

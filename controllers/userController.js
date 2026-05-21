@@ -1,10 +1,10 @@
-import User from '../models/userModel.js'
-import bcrypt from'bcrypt'
+import {loginService, singupService} from'../service/userService.js'
+import { validationSignup } from '../until/validation.js';
 
 //loginPage
 export function loginpage(req,res){
   if(!req.session.username){
-    res.render('login');
+    res.render('login',{success:req.query.success});
   }else {
     res.redirect('/user/home')
   }
@@ -13,48 +13,33 @@ export function loginpage(req,res){
 //loginUser
 export async function loginUser(req,res){
   const{username,password}= req.body 
-  const user = await User.findOne({username})
-  if(user){
-    if(user.isBlocked){
-      return res.render('login',{
-        error:"you are blocked by the Admin"
-      })
-    }
-    const passwordMatched = await bcrypt.compare(password,user.password)
-    if(passwordMatched){
-      req.session.username = user.username 
-      res.redirect('/user/home');
-    }else {
-      res.render("login",{error:"wrong password"})
-    }
-  }else{
-    res.render('login',{error:"invalidate canditate"})
-  }
+   try{
+    await loginService(username,password);
+    req.session.username = username
+    res.redirect('/user/home')
+   }catch(error){
+      res.render('login',{error:error.message})
+   }
 }
 
 //homepage
 export function homePage(req,res){
     const username = req.session.username
       res.render('userHome',{username})
-      
-      res.redirect('/user/signup')
-
 }
 
 //singupUser
 export async function signupUser(req,res){
-      const{username,password}=req.body
-      const existinguser = await User.findOne({username})
-      if(existinguser){
-        res.render('signup',{error:"user alredy exists"})
-      }else {
-            const hashedPassword = await bcrypt.hash(password,10);
-            const user = new User({
-              username,
-              password:hashedPassword})
-             await user.save()
-            res.redirect('/user/login')
+      const{username,password,confirmpassword}=req.body
+      try{
+        validationSignup(username,password,confirmpassword);
+        await singupService(username,password)
+          res.redirect('/user/login?success=you have created a accounte now login')
+
+      }catch(error){
+        res.render('signup',{error:error.message})
       }
+
 }
 //singupPage
 export function signupPage(req,res){
@@ -66,6 +51,8 @@ export function signupPage(req,res){
 }
 //userLogout
 export function userlogout(req,res){
-  req.session.destroy()
-   res.redirect('/user/login')
+  req.session.destroy(()=>{
+    res.redirect('/user/login?success=you have me loggedOut')
+  })
+   
  }

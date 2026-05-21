@@ -5,7 +5,7 @@ import userRouter from './routes/userRoute.js'
 import adminRoute from './routes/adminRoute.js'
 import connectDB from './config/db.js';
 
-
+//express
 const app = express();
 
 //view engines

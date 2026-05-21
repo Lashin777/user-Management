@@ -1,5 +1,6 @@
 import Admin from "../models/adminModel.js";
 import User from "../models/userModel.js";
+import { adminloginService } from "../service/adminService.js";
 
 export function adminloginpage(req,res){
     if(!req.session.adminName){
@@ -10,25 +11,20 @@ export function adminloginpage(req,res){
 }
 
 export async function adminlogin(req,res) {
-    const{adminName,password}=req.body 
-   const admin = await Admin.findOne({adminName});
-   
-   if(admin){
-    if(password === admin.password){
-        req.session.adminName = admin.adminName
+    const{adminName,password}=req.body;
+    try{
+         await adminloginService(adminName,password)
+        req.session.adminName =admin.adminName;
         res.redirect('/admin/home')
-    }else{
-        res.render('adminLogin',{error:"Wrong password"})
+    }catch(error){
+        res.render('adminLogin',{error:error.message})
     }
-   }else{
-    res.render('adminLogin',{error:"Admin not found"})
-   }
+    
 }
 
 export async function Adminhome(req,res){
         const users = await User.find()
         res.render('adminHome',{users})
-        res.redirect('/admin/login')
 }   
 
 
