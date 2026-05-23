@@ -2,7 +2,7 @@ export function validationSignup(username,password,confirmpassword){
     if(username.length<5){
         throw new Error("it must be more 5 characters")
     }
-    if(password.length<8){
+    if(password.length<6){
         throw new Error("minimum 6 charcters ")
     }
     if(password !== confirmpassword){

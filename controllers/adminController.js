@@ -13,7 +13,7 @@ export function adminloginpage(req,res){
 export async function adminlogin(req,res) {
     const{adminName,password}=req.body;
     try{
-         await adminloginService(adminName,password)
+        const admin = await adminloginService(adminName,password)
         req.session.adminName =admin.adminName;
         res.redirect('/admin/home')
     }catch(error){

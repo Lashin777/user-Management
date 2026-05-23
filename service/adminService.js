@@ -3,7 +3,6 @@ import bcrypt from 'bcrypt';
 
 export async function adminloginService(adminName,password){
     const admin = await Admin.findOne({adminName});
-
     if(admin){
         if(password === admin.password){
             return admin; 
