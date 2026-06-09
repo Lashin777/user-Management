@@ -15,6 +15,7 @@ app.set("view engine","pug");
 app.use(express.static('public'));
 app.use(nocache());
 
+
 //session handling 
 app.use(express.urlencoded({extended:true}));
 app.use(session({
@@ -35,3 +36,8 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`sever is running on http://localhost:${PORT}`);
 });
+
+app.use((req,res,next)=>{
+
+  console.log("got you hommie")
+})
