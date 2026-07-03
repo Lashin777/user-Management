@@ -37,7 +37,4 @@ app.listen(PORT, () => {
   console.log(`sever is running on http://localhost:${PORT}`);
 });
 
-app.use((req,res,next)=>{
 
-  console.log("got you hommie")
-})

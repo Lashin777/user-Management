@@ -1,0 +1,39 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Edit User
+        link(rel="stylesheet", href="/style.css")
+
+    body.login-screen
+        main.login-shell
+            section.login-visual.admin-visual
+                p.login-eyebrow Admin Panel
+                h1 Edit User
+                p Update this user's account details.
+
+            section.login-card(aria-label="Edit user form")
+                .login-header
+                    p.account-label User Management
+                    h2 Edit Username
+                    p Enter the new username and save your changes.
+
+                if error
+                    p.login-alert #{error}
+
+                form.login-form(action=`/admin/edit/${user._id}`, method="POST")
+                    .field-group
+                        label(for="username") Username
+                        input(
+                            type="text",
+                            id="username",
+                            name="username",
+                            value=user.username,
+                            placeholder="Enter username",
+                            required,
+                            autofocus
+                        )
+
+                    button.login-button(type="submit") Save Changes
+                    a.edit-cancel-link(href="/admin/home") Cancel

@@ -1,0 +1,62 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Add User
+        link(rel="stylesheet", href="/style.css")
+
+    body.login-screen
+        main.login-shell
+            section.login-visual.admin-visual
+                p.login-eyebrow Admin Panel
+                h1 Add User
+                p Create a new user account from the admin panel.
+
+            section.login-card(aria-label="Add user form")
+                .login-header
+                    p.account-label User Management
+                    h2 New User
+                    p Enter the account details below.
+
+                if error
+                    p.login-alert #{error}
+
+                form.login-form(action="/admin/add-user", method="POST")
+                    .field-group
+                        label(for="username") Username
+                        input(
+                            type="text",
+                            id="username",
+                            name="username",
+                            value=username,
+                            placeholder="Enter username",
+                            autocomplete="username",
+                            required,
+                            autofocus
+                        )
+
+                    .field-group
+                        label(for="password") Password
+                        input(
+                            type="password",
+                            id="password",
+                            name="password",
+                            placeholder="Enter password",
+                            autocomplete="new-password",
+                            required
+                        )
+
+                    .field-group
+                        label(for="confirmpassword") Confirm Password
+                        input(
+                            type="password",
+                            id="confirmpassword",
+                            name="confirmpassword",
+                            placeholder="Confirm password",
+                            autocomplete="new-password",
+                            required
+                        )
+
+                    button.login-button(type="submit") Add User
+                    a.edit-cancel-link(href="/admin/home") Cancel

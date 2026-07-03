@@ -19,6 +19,21 @@ html(lang="en")
                     span.badge-dot
                     span System Online
 
+            if success
+                p.login-success.admin-message #{success}
+
+            form.admin-search(action="/admin/home", method="GET")
+                input(
+                    type="search",
+                    name="search",
+                    value=search,
+                    placeholder="Search by username",
+                    aria-label="Search users"
+                )
+                button.search-button(type="submit") Search
+                if search
+                    a.clear-search(href="/admin/home") Clear
+
             section.admin-table-wrapper
                 table.admin-table
                     thead
@@ -35,7 +50,7 @@ html(lang="en")
                                     td #{user.isBlocked ? 'Blocked' : 'Active'}
                                     td
                                         .admin-actions
-                                            a.action-btn.view-btn(href=`/admin/view${user._id}`) View
+                                            a.action-btn.edit-btn(href=`/admin/edit/${user._id}`) Edit
                                             if user.isBlocked
                                                 a.action-btn.unblock-btn(href=`/admin/unblock/${user._id}`) Unblock
                                             else
@@ -50,14 +65,6 @@ html(lang="en")
                 a.nav-card(href="/admin/add-user")
                     span.nav-icon A
                     span Add User
-
-                a.nav-card(href="/admin/users")
-                    span.nav-icon U
-                    span Manage Users
-
-                a.nav-card(href="/admin/reports")
-                    span.nav-icon R
-                    span Reports
 
                 form.nav-card.logout-card(action="/admin/logout", method="POST")
                     button.logout-button(type="submit")
